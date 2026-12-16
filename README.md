@@ -18,6 +18,10 @@ gives the agent a director's playbook and a render engine, so it can:
 - render, look at its own stills, fix what it sees, and check the result against measured targets
   (loudness, stillness, cuts, reading time, blur, speech).
 
+[![LaunchCut's own film: install, ask your agent, get the film. Click to watch.](docs/media/launchcut-film.jpg)](docs/media/launchcut-film.mp4)
+
+*LaunchCut's own launch film (40 s, sound on). Click the picture to watch.*
+
 | Output | Length | For |
 |---|---|---|
 | **Teaser** | 15-30 s, music-led, 16:9 + 9:16 | X, LinkedIn, Product Hunt gallery, Reels |
