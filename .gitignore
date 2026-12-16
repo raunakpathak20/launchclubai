@@ -1,0 +1,14 @@
+node_modules/
+.cache/
+dist/
+# generated voice-over and music (cache)
+public/vo/
+public/music/
+public/uploads/
+renders/
+models/
+**/launchcut/out/
+*.raw.mp4
+.env
+.env.*
+.DS_Store

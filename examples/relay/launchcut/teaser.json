@@ -1,0 +1,26 @@
+{
+  "title": "Relay — teaser",
+  "template": "pop",
+  "aspect": "16:9",
+  "concept": {
+    "idea": "Demo first: three moments of the product, no talking.",
+    "hook": "Support, sorted.",
+    "moment": "The urgent email lands on top; one click writes the reply.",
+    "payoff": "Start free."
+  },
+  "brand": {
+    "name": "Relay",
+    "tagline": "The support inbox that drafts for you",
+    "url": "relay.so",
+    "cta": "Start free"
+  },
+  "voiceover": false,
+  "music": "auto",
+  "scenes": [
+    { "type": "hook", "headline": "Support,\nsorted.", "highlight": "sorted.", "kicker": "Relay", "frames": 96 },
+    { "type": "ui", "shot": "inbox", "headline": "Urgent first", "highlight": "Urgent", "kicker": "01" },
+    { "type": "ui", "shot": "ai-draft", "headline": "Replies that write themselves", "highlight": "write themselves", "kicker": "02" },
+    { "type": "ui", "shot": "analytics", "headline": "See what's working", "highlight": "working", "kicker": "03", "transition": "zoom" },
+    { "type": "end", "headline": "Support, sorted.", "frames": 96 }
+  ]
+}

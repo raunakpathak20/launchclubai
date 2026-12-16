@@ -1,0 +1,20 @@
+{
+  "title": "Relay launch carousel",
+  "size": "4:5",
+  "style": "clean",
+  "brand": { "url": "relay.so", "cta": "Start free" },
+  "slides": [
+    { "type": "cover", "kicker": "Introducing Relay", "headline": "Every customer,\nanswered.", "highlight": "answered.", "body": "The support inbox that sorts by urgency and drafts the reply for you.", "shot": "inbox" },
+    { "type": "statement", "kicker": "The problem", "headline": "Support doesn't break.\nIt piles up.", "highlight": "It piles up.", "body": "Email here, chat there, and the angry message from this morning is still at the bottom." },
+    { "type": "feature", "kicker": "Inbox", "headline": "One inbox, sorted by urgency", "highlight": "urgency", "body": "Email and chat land together. The urgent ones float to the top, with the wait time showing.", "shot": "inbox" },
+    { "type": "feature", "kicker": "Draft with AI", "headline": "The reply writes itself", "highlight": "writes itself", "body": "One click drafts an answer grounded in your own help articles. You check it, and send.", "shot": "ai-draft", "view": "detail", "focus": 1 },
+    { "type": "steps", "kicker": "How it works", "headline": "From question to done", "items": [
+      { "title": "Open the conversation", "body": "Urgent threads are already at the top." },
+      { "title": "Click Draft", "body": "Relay writes the reply from your help centre." },
+      { "title": "Check it and send", "body": "The thread moves to Done, and the clock stops." }
+    ] },
+    { "type": "feature", "kicker": "Analytics", "headline": "Know what's working", "highlight": "working", "body": "First response time, satisfaction and AI-drafted replies, week by week.", "shot": "analytics" },
+    { "type": "compare", "headline": "Your support week, before and after", "highlight": "after", "before": ["Two inboxes, one backlog", "Copy-pasting the refund policy", "Guessing who already replied"], "after": ["One queue, urgent first", "Replies drafted from your docs", "Every thread owned and timed"] },
+    { "type": "cta", "headline": "Answer everyone.\nKeep your evenings.", "highlight": "Keep your evenings.", "body": "Free for small teams. Set up in minutes." }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Relay — launch film",
+  "template": "signature",
+  "aspect": "16:9",
+  "concept": {
+    "idea": "Support doesn't break, it piles up. Relay keeps the pile at zero.",
+    "hook": "Every customer, answered: the promise, over the real inbox.",
+    "moment": "One click on Draft writes the refund reply from the help article, and it is sent.",
+    "payoff": "Answer everyone. Keep your evenings."
+  },
+  "brand": {
+    "name": "Relay",
+    "tagline": "The support inbox that drafts for you",
+    "url": "relay.so",
+    "cta": "Start free"
+  },
+  "voiceover": true,
+  "music": "auto",
+  "scenes": [
+    {"type": "hook", "kicker": "Introducing Relay", "headline": "Every customer,\nanswered.", "highlight": "answered.", "shot": "inbox", "vo": "Your customers write in from everywhere. Relay makes sure every one of them hears back."},
+    {"type": "ui", "shot": "inbox", "kicker": "Inbox", "headline": "One inbox, sorted by urgency", "highlight": "urgency", "vo": "Email and chat land in one inbox, with the urgent ones on top and the clock already running."},
+    {"type": "ui", "shot": "ai-draft", "kicker": "Draft with AI", "headline": "The reply writes itself", "highlight": "writes itself", "vo": "One click drafts the reply from your own help articles. Check it, send it, and the thread is done."},
+    {"type": "split", "shot": "analytics", "kicker": "Analytics", "headline": "Know what's working", "highlight": "working", "items": [{"title": "First response time"}, {"title": "Customer satisfaction"}, {"title": "Replies drafted by AI"}], "vo": "And the numbers that matter are there every week: first reply time, satisfaction, and how much the drafts save you."},
+    {"type": "title", "headline": "Answer everyone.\nKeep your evenings.", "highlight": "Keep your evenings.", "vo": "Answer everyone. And keep your evenings.", "frames": 140},
+    {"type": "end", "headline": "Support, sorted.", "vo": "Relay. Start free at relay dot so."}
+  ]
+}
