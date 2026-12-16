@@ -1,14 +1,15 @@
 /**
  * Original score for a film, generated to its exact length at 120 BPM so the cuts (snapped to
  * 15-frame beats) land on the music. ElevenLabs Music; the key is supplied by the environment or its proxy.
- * Files are cached by prompt and length under public/music/.
+ * Files are cached by prompt and length under <LaunchCut data>/public/music/.
  */
 import path from "node:path";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { totalDuration, type VideoSpec } from "../src/remotion/types";
+import { GEN } from "../agent/project";
 
-const DIR = path.resolve(import.meta.dirname, "../public/music");
+const DIR = path.join(GEN, "music");
 
 export const MOODS = {
   premium: "Premium minimal tech product launch score at 120 BPM in 4/4: a warm felt piano motif, soft analog synth pulses, deep gentle sub bass, light hand percussion entering after the first few bars, a confident lift in the second half, and a clean resolved ending. Elegant, modern, uncluttered, sits under a voice-over. Instrumental only.",

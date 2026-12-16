@@ -1,11 +1,13 @@
 /**
  * LaunchCut CLI.
  *
- *   launchcut mcp                         start the MCP server (stdio); this is what agents run
+ *   launchcut setup                       connect every agent found on this machine, download the browsers, check ffmpeg
  *   launchcut setup <agent> [--project <dir>] [--print]
- *                                         connect an agent: claude, codex, cursor, gemini, antigravity, vscode, windsurf
- *   launchcut skill <product-dir>         add the LaunchCut skill to a product repo (.claude/skills, .agents/skills)
+ *                                         connect one agent: claude, codex, cursor, gemini, antigravity, vscode, windsurf
+ *   launchcut example [dir]               copy Relay, the example app with a finished launchcut/ folder, to try it
  *   launchcut doctor                      check what rendering and capturing need
+ *   launchcut mcp                         start the MCP server (stdio); this is what agents run
+ *   launchcut skill <product-dir>         add the LaunchCut skill to a product repo (.claude/skills, .agents/skills)
  *   launchcut qa <video.mp4> [spec.json]  run the QA checks on a video
  *
  * Without a global install: node /path/to/launchcut/bin/launchcut.mjs <command>
@@ -13,11 +15,12 @@
 import os from "node:os";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { ROOT } from "./project";
+import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { CACHE, NM, ROOT } from "./project";
 
 const BIN = path.join(ROOT, "bin", "launchcut.mjs");
-const SERVER = { command: "node", args: [BIN, "mcp"] };
+// The absolute path of this Node: apps started from a dock or start menu often have no `node` on their PATH.
+const SERVER = { command: process.execPath, args: [BIN, "mcp"] };
 const SKILL = path.join(ROOT, "skills", "launchcut", "SKILL.md");
 const HOME = os.homedir();
 
@@ -67,13 +70,13 @@ const installSkill = (dir: string, print: boolean) => {
 };
 
 const TOML_BLOCK = `[mcp_servers.launchcut]
-command = "node"
+command = ${JSON.stringify(SERVER.command)}
 args = [${JSON.stringify(BIN)}, "mcp"]
 startup_timeout_sec = 30
 tool_timeout_sec = 300
 `;
 
-const setup = (agent: string | undefined, print: boolean, projectDir?: string) => {
+const setup = (agent: string | undefined, print: boolean, projectDir?: string, hint = true) => {
   switch (agent) {
     case "claude": {
       const cmd = ["mcp", "add", "--scope", "user", "launchcut", "--", SERVER.command, ...SERVER.args];
@@ -129,10 +132,11 @@ const setup = (agent: string | undefined, print: boolean, projectDir?: string) =
       break;
     }
     case "all":
-      for (const a of ["claude", "codex", "cursor", "gemini", "antigravity", "windsurf"]) {
+      for (const a of AGENTS) {
         say(`\n# ${a}`);
-        setup(a, print, projectDir);
+        setup(a, print, projectDir, false);
       }
+      if (!print) say(RESTART);
       return;
     default:
       say("Usage: launchcut setup <claude|codex|cursor|gemini|antigravity|vscode|windsurf|all> [--project <dir>] [--print]");
@@ -141,12 +145,79 @@ const setup = (agent: string | undefined, print: boolean, projectDir?: string) =
       process.exitCode = 2;
       return;
   }
-  if (!print) say("Restart the agent (or reload its MCP servers), then ask it: \"Make a launch video for this app with LaunchCut.\"");
+  if (!print && hint) say(RESTART);
+};
+
+const RESTART = "Restart the agent (or reload its MCP servers), then ask it: \"Make a launch video for this app with LaunchCut.\"";
+
+const AGENTS = ["claude", "codex", "cursor", "gemini", "antigravity", "windsurf"];
+const at = (...p: string[]) => existsSync(path.join(HOME, ...p));
+/** Agents that look installed here: their command is on the PATH or their config folder exists. */
+const found = () =>
+  AGENTS.filter((a) =>
+    a === "claude" ? has("claude") || at(".claude")
+    : a === "codex" ? has("codex") || at(".codex")
+    : a === "cursor" ? has("cursor") || at(".cursor")
+    : a === "gemini" ? has("gemini") || at(".gemini", "settings.json")
+    : a === "antigravity" ? has("antigravity") || at(".gemini", "antigravity") || at(".gemini", "config")
+    : has("windsurf") || at(".codeium", "windsurf"),
+  );
+
+/** Playwright's Chromium (captures, recorded flows, live brand checks): downloaded once if missing. */
+const playwrightChromium = async () => {
+  try {
+    const { loadChromium } = await import("../server/browser");
+    const exe = (loadChromium() as { executablePath?: () => string }).executablePath?.();
+    if (exe && existsSync(exe)) return;
+  } catch {
+    /* not installed yet */
+  }
+  const cli = path.join(NM, "playwright", "cli.js");
+  if (!existsSync(cli)) return say("Playwright is not installed (optional). For captures and recorded flows: npm i -g playwright && npx playwright install chromium");
+  say("\nDownloading Chromium for captures and recorded flows (once)…");
+  spawnSync(process.execPath, [cli, "install", "chromium"], { stdio: "inherit" });
+};
+
+/** `launchcut setup` with no agent: connect every agent found, then get the machine ready. */
+const setupAll = async (print: boolean) => {
+  const agents = found();
+  if (!agents.length) {
+    say("No coding agent found in the usual places. Name one:");
+    setup(undefined, print);
+    return;
+  }
+  say(`Connecting: ${agents.join(", ")}`);
+  for (const a of agents) {
+    say(`\n# ${a}`);
+    setup(a, print, undefined, false);
+  }
+  if (print) return;
+  await playwrightChromium();
+  say("\n# This machine");
+  await doctor(`Ready. ${RESTART}\nTo try it first: launchcut example   (copies Relay, a small app with a finished launchcut/ folder)`);
+};
+
+/* ---------------------------------------------------------------- example */
+
+const example = (to?: string) => {
+  const dir = path.resolve(to ?? "relay-example");
+  if (existsSync(dir)) {
+    say(`${show(dir)} already exists. Pick another folder: launchcut example <dir>`);
+    process.exitCode = 2;
+    return;
+  }
+  const from = path.join(ROOT, "examples", "relay");
+  cpSync(from, dir, { recursive: true, filter: (f) => !/[\\/](node_modules|out|\.cache)$/.test(f) });
+  say(`Copied Relay to ${show(dir)}: a small support-inbox app (src/) with a finished launchcut/ folder.`);
+  say("\nOpen your agent in that folder and ask:");
+  say('  "Render the launch film, the teaser and the carousel in this folder with LaunchCut."');
+  say('  "Now make a new teaser with a different hook."');
+  say(`\nWith Claude Code: cd ${JSON.stringify(dir)} && claude`);
 };
 
 /* ----------------------------------------------------------------- doctor */
 
-const doctor = async () => {
+const doctor = async (ready = "Ready. Connect an agent: launchcut setup") => {
   let bad = 0;
   const line = (ok: boolean | "warn", what: string, fix?: string) => {
     if (ok !== true) bad += ok === false ? 1 : 0;
@@ -192,12 +263,12 @@ const doctor = async () => {
   line(eleven ? true : "warn", eleven ? "ElevenLabs: studio voices, generated score, speech QA" : "No working ELEVENLABS_API_KEY: a free local voice (Kokoro) and the built-in score are used", "Optional. Add ELEVENLABS_API_KEY to the MCP server's env for studio voices.");
 
   try {
-    mkdirSync(path.join(ROOT, ".cache"), { recursive: true });
-    line(true, `Cache folder ${show(path.join(ROOT, ".cache"))}`);
+    mkdirSync(CACHE, { recursive: true });
+    line(true, `Cache folder ${show(CACHE)}`);
   } catch {
-    line(false, "Cache folder is not writable", `Make ${ROOT} writable.`);
+    line(false, `Cache folder ${show(CACHE)} is not writable`, "Set LAUNCHCUT_HOME to a folder you can write to.");
   }
-  say(bad ? `\n${bad} problem(s) to fix.` : "\nReady. Connect an agent: launchcut setup <agent>");
+  say(bad ? `\n${bad} problem(s) to fix.` : `\n${ready}`);
   process.exitCode = bad ? 1 : 0;
 };
 
@@ -209,7 +280,11 @@ switch (cmd) {
     await import("./mcp");
     break;
   case "setup":
-    setup(a1, flag("print"), opt("project"));
+    if (!a1 || a1.startsWith("--")) await setupAll(flag("print"));
+    else setup(a1, flag("print"), opt("project"));
+    break;
+  case "example":
+    example(a1);
     break;
   case "skill": {
     const dir = path.resolve(a1 ?? process.cwd());

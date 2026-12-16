@@ -31,10 +31,27 @@ gives the agent a director's playbook and a render engine, so it can:
 
 ---
 
-## Install (5 minutes)
+## Install and connect (2 commands)
 
 You need **Node 20+** and **ffmpeg** (`brew install ffmpeg`, `sudo apt install ffmpeg` or
 `winget install ffmpeg`).
+
+```bash
+npm install -g github:raunakpathak20/launchclubai
+```
+
+```bash
+launchcut setup
+```
+
+`launchcut setup` finds the coding agents on your machine (Claude Code, Codex, Cursor, Gemini CLI,
+Antigravity, Windsurf), adds the LaunchCut MCP server and skill to each, downloads the browsers it
+needs once, and checks ffmpeg. Then restart your agent. In Claude Code, `/mcp` should list `launchcut`.
+
+The install is about 1 GB, most of it the engine for the free local voice.
+
+<details>
+<summary>From a clone instead</summary>
 
 ```bash
 git clone https://github.com/raunakpathak20/launchclubai.git launchcut
@@ -45,36 +62,32 @@ cd launchcut && npm install
 ```
 
 ```bash
-npx playwright install chromium
+node bin/launchcut.mjs setup
 ```
 
-```bash
-node bin/launchcut.mjs doctor
-```
+Use `node bin/launchcut.mjs` wherever this README says `launchcut`.
 
-`doctor` checks Node, ffmpeg and its filters, Chrome for rendering (downloaded once if missing),
-Playwright and the voice setup, and tells you how to fix anything missing.
+</details>
 
-## Connect your agent
-
-One command writes the MCP config for your agent (and installs the skill where the agent has one):
+<details>
+<summary>One agent at a time, VS Code, or by hand</summary>
 
 ```bash
-node bin/launchcut.mjs setup claude        # or: codex, cursor, gemini, antigravity, windsurf
+launchcut setup claude        # or: codex, cursor, gemini, antigravity, windsurf
 ```
 
 VS Code reads MCP servers per workspace, so point it at your product's repo:
 
 ```bash
-node bin/launchcut.mjs setup vscode --project /path/to/your-product
+launchcut setup vscode --project /path/to/your-product
 ```
 
-Add `--print` to see what it would write without changing anything. Then restart the agent.
+Add `--print` to see what it would write without changing anything. `launchcut doctor` checks the
+machine again at any time.
 
-<details>
-<summary>Or configure it by hand</summary>
-
-The server is a stdio MCP server: `node /path/to/launchcut/bin/launchcut.mjs mcp`.
+The server is a stdio MCP server: `node /path/to/launchcut/bin/launchcut.mjs mcp`. Setup writes
+the absolute path of your Node, because apps opened from a dock or start menu often have no
+`node` on their PATH.
 
 | Agent | Where | Entry |
 |---|---|---|
@@ -90,8 +103,11 @@ The skill (`skills/launchcut/SKILL.md`) is optional: the server also tells the a
 To add it to a product repo for every agent that reads `.claude/skills` or `.agents/skills`:
 
 ```bash
-node bin/launchcut.mjs skill /path/to/your-product
+launchcut skill /path/to/your-product
 ```
+
+LaunchCut writes its cache, voice-overs and music next to the install when that folder is
+writable, otherwise to `~/.launchcut`. Set `LAUNCHCUT_HOME` to choose another folder.
 
 </details>
 
@@ -125,15 +141,24 @@ dark carousel style", "swap the second feature for search". It edits the JSON an
 
 ## Try it on the example first
 
-`examples/relay` is a small support-inbox app with a finished `launchcut/` folder.
+Relay is a small support-inbox app with a finished `launchcut/` folder. Copy it anywhere:
 
 ```bash
-npm run example        # Relay at http://localhost:5199
+launchcut example
 ```
 
-Then ask your agent, from the LaunchCut folder:
+```bash
+cd relay-example && claude
+```
 
-> With LaunchCut, render the films and the carousel in examples/relay (project_dir: the absolute path of examples/relay). Then make a new teaser with a different hook.
+Then ask:
+
+> Render the launch film, the teaser and the carousel in this folder with LaunchCut.
+
+> Now make a new teaser with a different hook.
+
+The videos, carousel PNGs and PDF land in `relay-example/launchcut/out/`. From a clone you can
+also run the Relay app itself with `npm run example` (http://localhost:5199).
 
 ## Tools the agent gets
 
@@ -171,7 +196,7 @@ Every final render is mastered and checked. The targets come from
 | blur, black, silence | no soft stretch, black gap or dead air |
 | speech | the mix says the script (with an ElevenLabs key) |
 
-Run it on any video: `node bin/launchcut.mjs qa video.mp4`.
+Run it on any video: `launchcut qa video.mp4`.
 
 ## How it compares
 

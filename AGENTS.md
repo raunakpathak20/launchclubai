@@ -8,10 +8,10 @@ connect the MCP server (see README) and follow `agent/PLAYBOOK.md`.
 ```
 bin/launchcut.mjs        CLI entry (runs the TypeScript through tsx, in process)
 agent/
-  cli.ts                 mcp | setup <agent> | skill | doctor | qa
+  cli.ts                 setup [agent] | example | doctor | mcp | skill | qa
   mcp.ts                 the MCP server: every tool an agent sees
   PLAYBOOK.md            the director's playbook (served by get_playbook): keep it in step with the tools
-  project.ts             a product's launchcut/ folder
+  project.ts             a product's launchcut/ folder; ROOT (install), DATA (writable: cache, vo, music), NM
   film.ts                film JSON schema, lint, film → render spec (brand merge in specBrand)
   carousel.ts            carousel JSON schema, lint, render (PNG + PDF via pdf-lib)
   brand.ts, color.ts     design-system extraction (code scan + live computed styles), colour maths
@@ -66,3 +66,5 @@ For carousels, run `render_carousel` on `examples/relay` and look at every slide
   later frame need a composition long enough to reach it (see `SLIDE_STRIDE`).
 - Shots and templates read brand fonts from `brand.fontFiles` (registered by `useBrandFonts`).
 - stdout belongs to the MCP protocol: log to stderr.
+- LaunchCut may be installed read-only (global npm, npx): write only under `DATA` (`CACHE`, `GEN`),
+  never next to the code, and find dependencies through `NM`, not `ROOT/node_modules`.

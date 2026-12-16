@@ -28,8 +28,8 @@ const clamp01 = (n: number) => Math.min(1, Math.max(0, Number(n) || 0));
 import { REBUILD_BLOCKS, RebuildSchema, type Capture, type Footage, type Moment, type Rebuild, type Region } from "../src/remotion/types";
 
 const run = promisify(execFile);
-const ROOT = path.resolve(import.meta.dirname, "..");
-export const FOOTAGE_DIR = path.join(ROOT, "public/uploads/footage");
+import { GEN } from "../agent/project";
+export const FOOTAGE_DIR = path.join(GEN, "uploads/footage");
 
 const newDir = () => {
   const id = randomUUID().slice(0, 8);
@@ -237,10 +237,10 @@ export const compose = async (cmd: "stitch" | "mark" | "timeline", spec: object)
 
 /** Numbered region boxes drawn on the page, in chunks a vision model can read. Returns public paths. */
 export const markCapture = async (cap: Capture, dirRel: string, name: string): Promise<string[]> => {
-  const out = path.join(ROOT, "public", dirRel, `${name}-marked.jpg`);
+  const out = path.join(GEN, dirRel, `${name}-marked.jpg`);
   const width = cap.width > 800 ? 1000 : 600;
-  const files: string[] = JSON.parse(await compose("mark", { src: path.join(ROOT, "public", cap.src), cssW: cap.width, width, regions: cap.regions, chunk: Math.round(width * 1.25), out }));
-  return files.map((f) => path.relative(path.join(ROOT, "public"), f));
+  const files: string[] = JSON.parse(await compose("mark", { src: path.join(GEN, cap.src), cssW: cap.width, width, regions: cap.regions, chunk: Math.round(width * 1.25), out }));
+  return files.map((f) => path.relative(GEN, f));
 };
 
 /** Same-origin links from the home page, best "show the product" pages first. */
@@ -430,7 +430,7 @@ export const makeTimeline = async (clip: string, dir: string, duration: number) 
   const frames = Array.from({ length: Math.floor(duration / step) }, (_, i) => ({ file: path.join(fdir, `${String(i + 1).padStart(4, "0")}.jpg`), t: i * step })).filter((f) => existsSync(f.file));
   const sheets: string[] = JSON.parse(await compose("timeline", { frames, out: path.join(dir, "timeline.jpg") }));
   rmSync(fdir, { recursive: true, force: true });
-  return { step, sheets: sheets.map((f) => path.relative(path.join(ROOT, "public"), f)) };
+  return { step, sheets: sheets.map((f) => path.relative(GEN, f)) };
 };
 
 /** A screen recording or demo video: transcode for the renderer, then find its best moments. */
@@ -510,7 +510,7 @@ const rebuildJsonSchema = {
 export const rebuildImage = async (src: string, model = process.env.LAUNCHCUT_MODEL ?? "claude-opus-5-5"): Promise<Rebuild> => {
   const useGemini = model.startsWith("gemini") || (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN && !!process.env.GEMINI_API_KEY);
   if (!useGemini && !process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN) throw new Error("AI rebuild needs ANTHROPIC_API_KEY (or GEMINI_API_KEY) on the server.");
-  const file = path.join(ROOT, "public", src);
+  const file = path.join(GEN, src);
   const ext = path.extname(file).toLowerCase();
   const media = ext === ".png" ? "image/png" : ext === ".webp" ? "image/webp" : "image/jpeg";
   const prompt = `This is a screenshot of a customer's product. Read it into a simple UI description that will be re-animated in a launch film: inputs get typed into, the main button gets clicked and its result appears, lists and cards fill in. Use only text you can see, keep labels short, and give the main action button a realistic result in "value". For every block give its tight bounding box (an input: just the field; a button: just the button; a result: the whole result area). Use empty strings / empty arrays for fields that don't apply.`;

@@ -17,7 +17,7 @@ import { promisify } from "node:util";
 import type { Footage } from "../src/remotion/types";
 
 const run = promisify(execFile);
-const ROOT = path.resolve(import.meta.dirname, "..");
+import { GEN } from "../agent/project";
 
 type Rect = { x: number; y: number; w: number; h: number };
 export type Avoid = { start: number; end: number; reason: string };
@@ -67,7 +67,7 @@ Times are in seconds. Pad each stretch by half a frame step on both sides. Merge
 /** Ask a vision model where the bad stretches and caption strips are. Claude when a key is set, else Gemini, else nothing. */
 export const reviewVideo = async (f: Footage, filmLanguage = "English"): Promise<{ avoid: Avoid[]; cropTop: number; cropBottom: number } | null> => {
   if (!f.timeline?.sheets.length) return null;
-  const images = f.timeline.sheets.map((s) => path.join(ROOT, "public", s)).filter(existsSync);
+  const images = f.timeline.sheets.map((s) => path.join(GEN, s)).filter(existsSync);
   const text = PROMPT(filmLanguage, f.timeline.step);
   let out: string | undefined;
   if (process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN) {
@@ -104,7 +104,7 @@ export const reviewVideo = async (f: Footage, filmLanguage = "English"): Promise
 export const cleanVideo = async (f: Footage, filmLanguage?: string): Promise<Footage> => {
   const v = f.video;
   if (!v) return f;
-  const clip = path.join(ROOT, "public", v.src);
+  const clip = path.join(GEN, v.src);
   let rect = await detectBars(clip, v.width, v.height).catch(() => ({ x: 0, y: 0, w: v.width, h: v.height }));
   const review = await reviewVideo(f, filmLanguage).catch((e) => (console.error("Footage review failed:", e), null));
   if (review && (review.cropTop || review.cropBottom)) {

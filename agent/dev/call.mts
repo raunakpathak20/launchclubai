@@ -11,7 +11,9 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 const calls = JSON.parse(process.argv[2]) as [string, Record<string, unknown>][];
 const out = process.argv[3] ?? "/tmp/launchcut-mcp";
 mkdirSync(out, { recursive: true });
-const transport = new StdioClientTransport({ command: "node", args: [path.join(import.meta.dirname, "../../bin/launchcut.mjs"), "mcp"], stderr: "inherit", env: process.env as Record<string, string> });
+// LAUNCHCUT_BIN drives another install (e.g. a global one) instead of this checkout.
+const bin = process.env.LAUNCHCUT_BIN ?? path.join(import.meta.dirname, "../../bin/launchcut.mjs");
+const transport = new StdioClientTransport({ command: process.execPath, args: [bin, "mcp"], stderr: "inherit", env: process.env as Record<string, string> });
 const client = new Client({ name: "dev", version: "0" });
 await client.connect(transport);
 let n = 0;

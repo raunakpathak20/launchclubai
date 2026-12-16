@@ -12,7 +12,7 @@ import { secondsToFrames, voKey, voPath, voiceFor } from "../src/remotion/vo";
 import type { VideoSpec, VoiceId } from "../src/remotion/types";
 
 const run = promisify(execFile);
-const PUBLIC = path.resolve(import.meta.dirname, "../public");
+import { CACHE, GEN as PUBLIC } from "../agent/project";
 const MODEL_ID = "onnx-community/Kokoro-82M-v1.0-ONNX";
 
 type Tts = { generate: (text: string, o: { voice: string; speed?: number }) => Promise<{ save: (p: string) => Promise<void> | void }> };
@@ -20,8 +20,10 @@ let ttsPromise: Promise<Tts> | null = null;
 
 const loadTts = () =>
   (ttsPromise ??= (async () => {
-    const tf = (await import("@huggingface/transformers")) as unknown as { env: { localModelPath: string; allowRemoteModels: boolean; allowLocalModels: boolean } };
+    const tf = (await import("@huggingface/transformers")) as unknown as { env: { localModelPath: string; cacheDir: string; allowRemoteModels: boolean; allowLocalModels: boolean } };
     tf.env.localModelPath = path.resolve(import.meta.dirname, "../models") + "/";
+    // downloaded weights go to LaunchCut's writable cache, not into node_modules
+    tf.env.cacheDir = path.join(CACHE, "models") + "/";
     tf.env.allowLocalModels = true;
     const mod = (await import("kokoro-js")) as unknown as { KokoroTTS: { from_pretrained: (id: string, o: object) => Promise<Tts> } };
     return mod.KokoroTTS.from_pretrained(MODEL_ID, { dtype: "fp32", device: "cpu" });

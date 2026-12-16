@@ -14,7 +14,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { z } from "zod";
 import { ASPECTS, VOICE_LABELS, VOICES, MARKS, FONTS, TRANSITIONS, CAMERAS } from "../src/remotion/types";
 import { TEMPLATE_META } from "../src/remotion/templates/meta";
-import { project, filmPath, shotFiles, ROOT } from "./project";
+import { project, filmPath, shotFiles, NM, ROOT } from "./project";
 import { GENERIC_UI, lint, loadFilm, readFootage, toSpec, seconds } from "./film";
 import { projectBundle } from "./bundle";
 import { captureScreens, recordFlow, readImage, type Step } from "./capture";
@@ -233,7 +233,7 @@ server.registerTool(
 const ensureTypes = (dir: string) => {
   const f = path.join(dir, "tsconfig.json");
   if (existsSync(f)) return;
-  const nm = path.join(ROOT, "node_modules");
+  const nm = NM;
   writeFileSync(
     f,
     JSON.stringify(

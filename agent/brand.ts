@@ -11,7 +11,7 @@
 import path from "node:path";
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { loadChromium } from "../server/browser";
-import { ROOT, type Project } from "./project";
+import { NM, type Project } from "./project";
 import { chroma, contrast, distance, isNeutral, luminance, onColor, parseColor } from "./color";
 import { contextFor, open, type Common } from "./capture";
 import type { BrandKit } from "./brandkit";
@@ -420,7 +420,7 @@ export const extractBrand = async (p: Project, o: ExtractOpts = {}) => {
         save(readFileSync(f.file), got++, path.extname(f.file).slice(1), f.weight, f.style);
       }
       // 3) @fontsource in the product or in LaunchCut
-      if (!got) for (const f of fontsource(fam, [p.root, ROOT])) save(readFileSync(f.file), got++, "woff2", f.weight, f.style);
+      if (!got) for (const f of fontsource(fam, [p.root, path.dirname(NM)])) save(readFileSync(f.file), got++, "woff2", f.weight, f.style);
       // 4) Google Fonts
       if (!got) {
         for (const g of (await googleFont(fam)).slice(0, 4)) {

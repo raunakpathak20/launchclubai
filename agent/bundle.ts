@@ -10,9 +10,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statS
 import { bundle } from "@remotion/bundler";
 import { selectComposition } from "@remotion/renderer";
 import { browserExecutable } from "../server/remotion";
-import { CACHE, ROOT, shotFiles, type Project } from "./project";
-
-const NM = path.join(ROOT, "node_modules");
+import { CACHE, NM, ROOT, shotFiles, type Project } from "./project";
 
 /** The static files the engine needs at render time (sound effects, textures), copied once. */
 const publicDir = () => {

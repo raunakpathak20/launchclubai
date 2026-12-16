@@ -10,13 +10,28 @@
  *     carousel.json    the carousel
  *     out/             renders, stills, QA reports (git-ignored)
  */
+import os from "node:os";
 import path from "node:path";
-import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { accessSync, constants, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from "node:fs";
 
+/** Where LaunchCut is installed (a clone, a global npm install or an npx cache). Read-only use. */
 export const ROOT = path.resolve(import.meta.dirname, "..");
-export const CACHE = path.join(ROOT, ".cache");
-/** Generated voice and music land here (and are served to the renderer as vo/... and music/...). */
-export const GEN = path.join(ROOT, "public");
+/** LaunchCut's dependencies: its own node_modules, or the folder it was hoisted into (npx). */
+export const NM = existsSync(path.join(ROOT, "node_modules", "remotion")) ? path.join(ROOT, "node_modules") : path.dirname(ROOT);
+
+const writable = (dir: string) => {
+  try {
+    accessSync(dir, constants.W_OK);
+    return true;
+  } catch {
+    return false;
+  }
+};
+/** Where LaunchCut writes: LAUNCHCUT_HOME, else the install folder if it is writable, else ~/.launchcut. */
+export const DATA = process.env.LAUNCHCUT_HOME ? path.resolve(process.env.LAUNCHCUT_HOME) : writable(ROOT) ? ROOT : path.join(os.homedir(), ".launchcut");
+export const CACHE = path.join(DATA, ".cache");
+/** Generated voice, music and footage land here (and are served to the renderer as vo/..., music/...). */
+export const GEN = path.join(DATA, "public");
 
 export type Project = { root: string; dir: string; shots: string; assets: string; out: string };
 
