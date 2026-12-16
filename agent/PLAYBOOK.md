@@ -10,7 +10,7 @@ What you make, all saved in `launchcut/` at the root of the product's repo:
 | File | What it is | Length | Sound |
 |---|---|---|---|
 | `launchcut/teaser.json` | **Teaser**: the short cut for X, LinkedIn, the Product Hunt gallery and Reels | 15-30 s, 5-7 scenes | Music-led. `voiceover: false`, or 2-3 very short lines |
-| `launchcut/launch.json` | **Launch film**: the full, edited, narrated film for the launch post, the landing page and YouTube | 40-70 s, 6-10 scenes | Narrated, with a score |
+| `launchcut/launch.json` | **Launch film**: the full, edited, narrated film for the launch post, the landing page and YouTube | 30-70 s (longer with more moments), 6-10 scenes | Narrated, with a score |
 | `launchcut/carousel.json` | **Carousel**: a swipeable post for LinkedIn (PDF) and Instagram (PNGs) | 6-10 slides | none |
 
 Render the films as 16:9, and the teaser also as 9:16. Make the carousel 4:5 unless asked for 1:1.
@@ -98,7 +98,7 @@ Rules:
 
 Pick one shape per film. All of them end on the end card: logo, one line, CTA, URL.
 
-**Launch film (40-70 s)**, the classic:
+**Launch film (30-70 s)**, the classic:
 1. **Hook** (0-3 s): `hook`, with the product behind it.
 2. **Problem** (optional, 3-4 s): a `title`, or the old way.
 3. **Reveal** (3-5 s): the name and one line, over the hero shot (`title` or `ui`).

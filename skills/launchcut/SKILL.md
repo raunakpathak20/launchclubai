@@ -1,6 +1,6 @@
 ---
 name: launchcut
-description: Make launch assets for the product in this repo with the LaunchCut MCP server - a teaser (15-30 s), a narrated launch film (40-70 s) and a LinkedIn/Instagram carousel, in the product's own design system, built from its real screens and code. Use when the user asks for a launch video, product video, teaser, demo film, promo, Product Hunt video, or a launch carousel.
+description: Make launch assets for the product in this repo with the LaunchCut MCP server - a teaser (15-30 s), a narrated launch film (30-70 s) and a LinkedIn/Instagram carousel, in the product's own design system, built from its real screens and code. Use when the user asks for a launch video, product video, teaser, demo film, promo, Product Hunt video, or a launch carousel.
 ---
 
 # LaunchCut

@@ -21,7 +21,7 @@ gives the agent a director's playbook and a render engine, so it can:
 | Output | Length | For |
 |---|---|---|
 | **Teaser** | 15-30 s, music-led, 16:9 + 9:16 | X, LinkedIn, Product Hunt gallery, Reels |
-| **Launch film** | 40-70 s, narrated, scored | the launch post, the landing page, YouTube |
+| **Launch film** | 30-70 s, narrated, scored | the launch post, the landing page, YouTube |
 | **Carousel** | 6-10 slides, 4:5 or 1:1 | LinkedIn (PDF) and Instagram (PNGs) |
 
 ![Launch film timeline: Relay, the example app](docs/media/relay-launch-timeline.jpg)

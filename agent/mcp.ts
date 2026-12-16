@@ -31,7 +31,7 @@ const server = new McpServer(
   { name: "launchcut", version: VERSION },
   {
     instructions:
-      "LaunchCut makes a product's launch assets from the codebase you are working in: a teaser (15-30 s), a narrated launch film (40-70 s) and a carousel (LinkedIn PDF + Instagram PNGs), all in the product's own design system. Start with get_playbook (workflow and craft rules), then extract_brand with the running app's URL. Files live in <repo>/launchcut/: brand.json, teaser.json, launch.json, carousel.json, custom animated shots in shots/*.tsx. Always pass project_dir (the product repo's absolute path).",
+      "LaunchCut makes a product's launch assets from the codebase you are working in: a teaser (15-30 s), a narrated launch film (30-70 s) and a carousel (LinkedIn PDF + Instagram PNGs), all in the product's own design system. Start with get_playbook (workflow and craft rules), then extract_brand with the running app's URL. Files live in <repo>/launchcut/: brand.json, teaser.json, launch.json, carousel.json, custom animated shots in shots/*.tsx. Always pass project_dir (the product repo's absolute path).",
   },
 );
 

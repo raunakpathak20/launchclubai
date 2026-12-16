@@ -32,7 +32,7 @@ Sources:
 ## 2. Length, cuts and stillness: the measured targets
 
 - **Length.** TeaserKit measured 74 widely shared AI-made launch films. 30 s was the most common length and 15 s the next. Agencies recommend 30-60 s for a main launch video (Awesomic), 20-90 s (Motion the Agency), and 60 s for social and 90 s for a homepage hero (Twine). Flowjam reports much better completion at 60 s than at 90 s. Each of these is a vendor figure.
-  - **LaunchCut:** the teaser is 15-30 s and the launch film is 40-70 s.
+  - **LaunchCut:** the teaser is 15-30 s and the launch film is 30-70 s.
 - **Hard cuts.** The best-performing films cut about **2 times per 30 s**, with the first cut around 3.8 s in. More than about 6 per 30 s reads as a slideshow. They *transform things in place* instead: a card becomes the next state, a number rolls, a headline rewrites.
   - **LaunchCut:** most scene changes are animated transitions. QA counts hard cuts per 30 s.
 - **Stillness.** Keep frozen time under **10%** of the film, and no hold longer than about 1-1.5 s except the end card.
